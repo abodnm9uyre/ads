@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>إعلان</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a0f;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            color: white;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        .container {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 4px;
+            gap: 4px;
+        }
+
+        /* الصف العلوي: هيدر */
+        .header {
+            text-align: center;
+            padding: 6px 0;
+            flex-shrink: 0;
+        }
+        .header h2 {
+            font-size: 13px;
+            color: #e94560;
+        }
+        .header p {
+            font-size: 9px;
+            color: #666;
+        }
+
+        /* شبكة الإعلانات */
+        .ads-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 3px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .ad-cell {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 0;
+        }
+
+        .ad-cell iframe {
+            max-width: 100%;
+            max-height: 100%;
+            border: none;
+        }
+
+        /* ===== قسم النص والمؤقت ===== */
+        .code-section {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 8px 0 4px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .code-label {
+            font-size: 11px;
+            color: #888;
+            letter-spacing: 1px;
+        }
+
+        .code-value {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 4px;
+            color: #e94560;
+            min-height: 32px;
+            transition: all 0.4s ease;
+        }
+
+        .code-value.revealed {
+            color: #ffffff;
+            text-shadow: 0 0 12px #e94560, 0 0 24px #e9456088;
+            animation: pulse 1s ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%   { transform: scale(1); }
+            50%  { transform: scale(1.12); }
+            100% { transform: scale(1); }
+        }
+
+        .timer-bar-wrap {
+            width: 160px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .timer-bar {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #e94560, #ff6b6b);
+            border-radius: 4px;
+            transition: width 1s linear;
+        }
+
+        .timer-text {
+            font-size: 10px;
+            color: #555;
+        }
+
+        /* صف الكود + أيقونة النسخ */
+        .code-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .copy-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.15s ease;
+            flex-shrink: 0;
+        }
+
+        .copy-btn.visible {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .copy-btn:active {
+            transform: scale(0.85);
+        }
+
+        .copy-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #e94560;
+            display: block;
+        }
+
+        .copy-btn.copied svg {
+            fill: #3fb950;
+        }
+
+        /* الفوتر */
+        .footer {
+            flex-shrink: 0;
+            text-align: center;
+            padding: 6px 0;
+        }
+
+        .telegram-btn {
+            background: linear-gradient(135deg, #e94560, #c73e54);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- هيدر -->
+        <div class="header">
+            <h2>📢 إعلانات</h2>
+            <p>شكراً لدعمك</p>
+        </div>
+
+        <!-- 8 إعلانات في شبكة 4x2 -->
+        <div class="ads-grid">
+
+            <!-- 1 -->
+            <div class="ad-cell">
+                <script>
+                    atOptions={'key':'fc7fee73a783582f465d81de4102b03a','format':'iframe','height':600,'width':160,'params':{}};
+                </script>
+                <script src="https://www.highperformanceformat.com/fc7fee73a783582f465d81de4102b03a/invoke.js"></script>
+            </div>
+
+            <!-- 2 -->
+            <div class="ad-cell">
+                <script>
+                    atOptions={'key':'c98fb9d8b39cfb2bf24997f27e856f07','format':'iframe','height':90,'width':728,'params':{}};
+                </script>
+                <script src="https://www.highperformanceformat.com/c98fb9d8b39cfb2bf24997f27e856f07/invoke.js"></script>
+            </div>
+
+            <!-- 3 -->
+            <div class="ad-cell">
+                <script>
+                    atOptions={'key':'1e5f9851ab29c91eee52e4d5fa49e693','format':'iframe','height':50,'width':320,'params':{}};
+                </script>
+                <script src="https://www.highperformanceformat.com/1e5f9851ab29c91eee52e4d5fa49e693/invoke.js"></script>
+            </div>
+
+            <!-- 4 -->
+            <div class="ad-cell">
+                <script>
+                    atOptions={'key':'b17403a5cab5f651f9b3092a5174c9a4','format':'iframe','height':250,'width':300,'params':{}};
+                </script>
+                <script src="https://www.highperformanceformat.com/b17403a5cab5f651f9b3092a5174c9a4/invoke.js"></script>
+            </div>
+
+            <!-- 5 -->
+            <div class="ad-cell">
+                <script async="async" data-cfasync="false" src="https://pl29012423.profitablecpmratenetwork.com/204f80d9ea738af9411deecfcd9c8b86/invoke.js"></script>
+                <div id="container-204f80d9ea738af9411deecfcd9c8b86"></div>
+            </div>
+
+            <!-- 6 -->
+            <div class="ad-cell">
+                <script>
+                    atOptions={'key':'73203191245a59c25512e096c2974f70','format':'iframe','height':300,'width':160,'params':{}};
+                </script>
+                <script src="https://www.highperformanceformat.com/73203191245a59c25512e096c2974f70/invoke.js"></script>
+            </div>
+
+            <!-- 7 -->
+            <div class="ad-cell">
+                <script>
+                    atOptions={'key':'eb2b5153302b99475d9aaad6c2f7d645','format':'iframe','height':60,'width':468,'params':{}};
+                </script>
+                <script src="https://www.highperformanceformat.com/eb2b5153302b99475d9aaad6c2f7d645/invoke.js"></script>
+            </div>
+
+            <!-- 8 -->
+            <div class="ad-cell">
+                <a href="https://www.profitablecpmratenetwork.com/vpd34q2m?key=2644069407062c14a558fdd55ff9c212" target="_blank" style="color:#e94560;text-decoration:none;font-size:10px;font-weight:bold;text-align:center;">
+                    🔗 اضغط هنا
+                </a>
+            </div>
+
+        </div>
+
+        <!-- ===== قسم النص والمؤقت ===== -->
+        <div class="code-section">
+            <div class="code-label">الكود الخاص</div>
+            <div class="code-row">
+                <div class="code-value" id="codeValue">******</div>
+                <button class="copy-btn" id="copyBtn" onclick="copyCode()" title="نسخ الكود">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 1H4C2.9 1 2 1.9 2 3v14h2V3h12V1zm3 4H8C6.9 5 6 5.9 6 7v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="timer-bar-wrap">
+                <div class="timer-bar" id="timerBar"></div>
+            </div>
+            <div class="timer-text" id="timerText">انتظر 10 ثوانٍ...</div>
+        </div>
+
+        <!-- فوتر -->
+        <div class="footer">
+            <a class="telegram-btn" href="https://t.me/YOUR_TELEGRAM" target="_blank">
+                📱 قناتنا على التليجرام
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+        var total = 10;
+        var remaining = total;
+        var bar = document.getElementById('timerBar');
+        var txt = document.getElementById('timerText');
+        var code = document.getElementById('codeValue');
+        var copyBtn = document.getElementById('copyBtn');
+
+        var interval = setInterval(function() {
+            remaining--;
+            var pct = (remaining / total) * 100;
+            bar.style.width = pct + '%';
+
+            if (remaining <= 0) {
+                clearInterval(interval);
+                bar.style.width = '0%';
+                txt.textContent = '';
+                code.textContent = 'novatv';
+                code.classList.add('revealed');
+                copyBtn.classList.add('visible');
+            } else {
+                txt.textContent = 'انتظر ' + remaining + ' ثانية...';
+            }
+        }, 1000);
+
+        function copyCode() {
+            var text = code.textContent;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text);
+            } else {
+                var ta = document.createElement('textarea');
+                ta.value = text;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            copyBtn.classList.add('copied');
+            setTimeout(function() { copyBtn.classList.remove('copied'); }, 1500);
+        }
+    </script>
+
+</body>
+</html>
